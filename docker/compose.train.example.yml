@@ -1,0 +1,110 @@
+name: ${COMPOSE_PROJECT_NAME:-unstract-etl}
+
+# The restore command merges the included essentials explicitly as its first layer.
+include: !reset []
+
+# Train already has services bound to most of Unstract's development ports.
+# Keep the platform isolated behind its own Traefik listener and let the shared
+# rootful Caddy ingress be the only public entry point.
+services:
+  db:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  minio:
+    ports: !reset []
+
+  reverse-proxy:
+    command: !override
+      - --accesslog=true
+      - --log.level=INFO
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=unstract-network
+      - --providers.file.filename=/proxy_overrides.yaml
+      - --providers.file.watch=true
+    ports: !override
+      - "${UNSTRACT_INGRESS_BIND:-127.0.0.1}:${UNSTRACT_INGRESS_PORT:-13110}:80"
+    volumes: !override
+      - ${UNSTRACT_PODMAN_SOCKET:?Set the absolute rootless Podman socket path}:/var/run/docker.sock
+      - ./proxy_overrides.yaml:/proxy_overrides.yaml:ro
+
+  feature-flag:
+    # Feature flags are disabled in the generated OSS env files. Keep Flipt
+    # opt-in so an unauthenticated Docker Hub mirror/rate limit cannot block
+    # the core platform from starting.
+    profiles:
+      - optional
+    ports: !reset []
+
+  unstructured-io:
+    ports: !reset []
+
+  qdrant:
+    ports: !reset []
+
+  rabbitmq:
+    ports: !reset []
+
+  backend:
+    ports: !reset []
+    labels: !override
+      - traefik.enable=true
+      - traefik.http.routers.backend.rule=Host(`${UNSTRACT_INGRESS_HOSTNAME:?Set the routed hostname}`) && (PathPrefix(`/api/v1`) || PathPrefix(`/deployment`) || PathPrefix(`/public`))
+      - traefik.http.services.backend.loadbalancer.server.port=8000
+
+  celery-flower:
+    ports: !reset []
+
+  frontend:
+    ports: !reset []
+    volumes:
+      - ./frontend-nginx.conf:/etc/nginx/nginx.conf:ro
+    labels: !override
+      - traefik.enable=true
+      - traefik.http.routers.frontend.rule=Host(`${UNSTRACT_INGRESS_HOSTNAME:?Set the routed hostname}`) && !PathPrefix(`/api/v1`) && !PathPrefix(`/deployment`) && !PathPrefix(`/public`)
+      - traefik.http.services.frontend.loadbalancer.server.port=8080
+
+  platform-service:
+    ports: !reset []
+
+  x2text-service:
+    ports: !reset []
+
+  runner:
+    ports: !reset []
+    volumes: !override
+      - ./workflow_data:/data
+      - ${UNSTRACT_PODMAN_SOCKET:?Set the absolute rootless Podman socket path}:/var/run/docker.sock
+
+  worker-pg-orchestrator-api:
+    ports: !reset []
+
+  worker-pg-orchestrator-general:
+    ports: !reset []
+
+  worker-pg-fileproc:
+    ports: !reset []
+
+  worker-pg-callback:
+    ports: !reset []
+
+  worker-pg-scheduler:
+    ports: !reset []
+
+  worker-pg-metrics:
+    ports: !reset []
+
+  worker-pg-executor:
+    ports: !reset []
+
+  worker-pg-ide-callback:
+    ports: !reset []
+
+  worker-pg-notification:
+    ports: !reset []
+
+  worker-pg-reaper:
+    ports: !reset []
