@@ -1,0 +1,136 @@
+{
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows",
+   "icon_sha256": "a157a61127475469370d7cffffa6fa87f3ce54d5f3ed5fb537c974881ba505a3",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": null,
+   "owner": "CompleteTech-LLC",
+   "repo": "unstract",
+   "topics": [
+    "document-extraction",
+    "etl",
+    "llm",
+    "unstructured-data"
+   ],
+   "type": "fork",
+   "visibility": "public"
+  },
+  "missing": [
+   "file:docs/images/card.svg",
+   "generation:docs/images/banner.png",
+   "record:docs/images/card.svg",
+   "staged:docs/images/banner.png"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "a23485b4203e55c80b6d99e1d399494657b4fe7afe7e882740b1f1d31fb55040"
+   },
+   "docs/assets/api_deployment.gif": {
+    "sha256": "3b147559c29fdd782b2c50f6b9f258d863778d70b03346c0c703a7743c7eed16"
+   },
+   "docs/assets/book-demo-button-blue.svg": {
+    "sha256": "79a269869eab20de49340a22642604cae525dc00007362a30e1ab012e2d1e0a0"
+   },
+   "docs/assets/github_star.gif": {
+    "sha256": "6f4482aedabcd963394daba8c2498c84ad8c17a8eb3e1a4458252f84c5f68b13"
+   },
+   "docs/assets/prompt_studio.gif": {
+    "sha256": "5b593a42d7af534d7f494370fbfc86b45bef45e0eaee4da8f1f84a51327730d0"
+   },
+   "docs/assets/unstract_u_logo.png": {
+    "sha256": "afe86e056668afde74cbd29e17148115a1db8db40a5ea0bf64c674e63d6e7733"
+   },
+   "docs/images/banner.png": {
+    "sha256": "5f9929a680e7f76f1bd3cbb0a2eca89e7898e1551edf69142dd8bb1c0da21a4f"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 46744,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      189.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Docker Compose"
+    },
+    {
+     "box": [
+      721.2,
+      243.0,
+      162.2,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Compose files"
+    },
+    {
+     "box": [
+      895.4,
+      243.0,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    }
+   ],
+   "fingerprint": "042ef2a7590a07679f168c8da3d437d44337fde6a3db6fd341cb8fd55a809603",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1356231090,
+   "scale": 1,
+   "sha256": "5f9929a680e7f76f1bd3cbb0a2eca89e7898e1551edf69142dd8bb1c0da21a4f",
+   "staged_description": {
+    "live_description_sha256": "cb57278ce7804cb3cb7cba2261249a1cf4e7d1e7e74f4da74f1c0366d79d1860",
+    "sha256": "acb9a286ec5157bd54469ea59b6277b07af5f8447a8703c327001a8c0a6dac76",
+    "text": "Fork of Zipstack/unstract."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "b722b5d4004f9cf4459c621b63e812f10568766697bc5d5682ae24fc1535f7af",
+  "first_run_at": "2026-12-02T08:39:24Z",
+  "last_changed_at": "2026-12-02T08:39:24Z",
+  "last_run_at": "2026-12-02T08:39:24Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/assets/api_deployment.gif",
+   "docs/assets/book-demo-button-blue.svg",
+   "docs/assets/github_star.gif",
+   "docs/assets/prompt_studio.gif",
+   "docs/assets/unstract_u_logo.png",
+   "docs/images/banner.png"
+  ],
+  "target": {
+   "id": "CompleteTech-LLC/unstract",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
